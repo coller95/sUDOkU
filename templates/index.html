@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Game</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sudoku</h1>
+        <div id="sudoku-board">
+            <form id="sudoku-form">
+                {% for i in range(9) %}
+                <div class="sudoku-row">
+                    {% for j in range(9) %}
+                    <input type="number" min="1" max="9" class="sudoku-cell" name="cell-{{i}}-{{j}}" value="{{ board[i][j] if board[i][j] != 0 else '' }}" {% if board[i][j] != 0 %}readonly{% endif %}>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </form>
+        </div>
+        <div class="controls">
+            <button id="check-btn">Check</button>
+            <button id="new-btn">New Game</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

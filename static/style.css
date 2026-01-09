@@ -1,0 +1,78 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 24px 16px 32px 16px;
+    text-align: center;
+}
+h1 {
+    margin-bottom: 24px;
+    color: #333;
+}
+#sudoku-board {
+    margin-bottom: 20px;
+}
+.sudoku-row {
+    display: flex;
+}
+.sudoku-cell {
+    width: 36px;
+    height: 36px;
+    margin: 2px;
+    text-align: center;
+    font-size: 1.2em;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #f9f9f9;
+    transition: border 0.2s;
+}
+.sudoku-cell:focus {
+    border: 2px solid #0078d7;
+    outline: none;
+}
+.sudoku-cell[readonly] {
+    background: #e0e0e0;
+    color: #888;
+    font-weight: bold;
+}
+.controls {
+    margin-bottom: 12px;
+}
+button {
+    margin: 0 6px;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 4px;
+    background: #0078d7;
+    color: #fff;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+button:hover {
+    background: #005fa3;
+}
+#result {
+    margin-top: 10px;
+    font-size: 1.1em;
+    min-height: 24px;
+}
+@media (max-width: 500px) {
+    .container {
+        max-width: 98vw;
+        padding: 8px 2vw 16px 2vw;
+    }
+    .sudoku-cell {
+        width: 9vw;
+        height: 9vw;
+        font-size: 1em;
+    }
+}
